@@ -25,8 +25,6 @@ char *getAuthModeName(wifi_auth_mode_t wifi_auth_mode)
 {
     switch(wifi_auth_mode)
     {
-    case WIFI_AUTH_WPA3_EXT_PSK_MIXED_MODE:
-        return "WIFI_AUTH_WPA3_EXT_PSK_MIXED_MODE";
     case WIFI_AUTH_OPEN:
         return "WIFI_AUTH_OPEN";
     case WIFI_AUTH_WEP:
@@ -47,6 +45,8 @@ char *getAuthModeName(wifi_auth_mode_t wifi_auth_mode)
         return "WIFI_AUTH_WAPI_PSK";
     case WIFI_AUTH_OWE:
         return "WIFI_AUTH_OWE";
+    case WIFI_AUTH_WPA3_EXT_PSK_MIXED_MODE:
+        return "WIFI_AUTH_WPA3_EXT_PSK_MIXED_MODE";
     case WIFI_AUTH_MAX:
         return "WIFI_AUTH_MAX";
     default:
@@ -65,9 +65,17 @@ static void wifi_scan(void)
     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();            
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));                           
 
-    uint16_t number = DEFAULT_SCAN_LIST_SIZE;                       
+    uint16_t number = DEFAULT_SCAN_LIST_SIZE; 
+
+    //Reserva espaço na memória RAM (ap_info); 
+    //o compilador cria um vetor (array) com exatas 10 posições (0 a 9)
+    // para guardar os dados de cada roteador encontrado (nome SSID, força do sinal RSSI, canal e tipo de senha). 
+     
     wifi_ap_record_t ap_info[DEFAULT_SCAN_LIST_SIZE];               
-    uint16_t ap_count = 0;                                          
+
+
+    uint16_t ap_count = 0;        
+                                  
     memset(ap_info, 0, sizeof(ap_info));                            
 
     // CORREÇÃO 1: Removido o filtro de canal para escanear todas as frequências (0 = todos os canais)
@@ -107,7 +115,7 @@ static void wifi_scan(void)
 void app_main(void)
 {
     
-    esp_err_t ret = nvs_flash_init();   // Initialize NVS
+     esp_err_t ret = nvs_flash_init();   // Initialize NVS
 
     if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)   // Check if NVS partition has been erased
     {

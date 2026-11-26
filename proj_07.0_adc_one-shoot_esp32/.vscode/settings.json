@@ -17,5 +17,6 @@
   ],
   "idf.portWin": "COM11",
   "idf.flashType": "UART",
-  "idf.currentSetup": "C:/Espressif/frameworks/esp-idf-v5.5.3/"
+  "idf.currentSetup": "C:/Espressif/frameworks/esp-idf-v5.5.3/",
+  "idf.port": "COM3"
 }

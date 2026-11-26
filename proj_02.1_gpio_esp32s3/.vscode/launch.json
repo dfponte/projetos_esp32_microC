@@ -4,7 +4,20 @@
     {
       "type": "gdbtarget",
       "request": "attach",
-      "name": "Eclipse CDT GDB Adapter"
+      "name": "Eclipse CDT GDB Adapter",
+      "program": "${workspaceFolder}/build/${command:espIdf.getProjectName}.elf",
+      "gdb": "${command:espIdf.getToolchainGdb}",
+      "initCommands": [
+        "set remote hardware-watchpoint-limit 2",
+        "mon reset halt",
+        "maintenance flush register-cache",
+        "thb app_main"
+      ],
+      "target": {
+        "type": "remote",
+        "host": "localhost",
+        "port": "3333"
+      }
     }
   ]
 }

@@ -1,0 +1,14 @@
+#
+# rmaker_split_camera C6 build config when pairing with the ESP32-P4 Function
+# EV Board (the C6 module sits on the EV board's C6 header). Layered on top of
+# sdkconfig.defaults + sdkconfig.defaults.esp32c6.
+#
+# Build with:
+#   idf.py -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.esp32c6;sdkconfig.defaults.evboard_pair.esp32c6' set-target esp32c6 build
+#
+
+#
+# esp_hosted board variant - the EV / Function dev board uses the stock C6
+# SDIO slave pinout.
+#
+CONFIG_ESP_HOSTED_P4_DEV_BOARD_FUNC_BOARD=y
