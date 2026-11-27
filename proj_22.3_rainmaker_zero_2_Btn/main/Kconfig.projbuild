@@ -16,4 +16,12 @@ menu "Example Configuration"
     help
        Control Relay1 Output.
 
+    
+    config EXAMPLE_OUTPUT_GPIO_RELAY2
+    int "Relay 2 GPIO"
+    range 0 39
+    default 21
+    help
+       Control Relay1 Output.
+
 endmenu
