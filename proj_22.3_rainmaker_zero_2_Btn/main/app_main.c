@@ -15,6 +15,8 @@
 #include <esp_rmaker_console.h>
 #include <esp_rmaker_ota.h>
 #include <esp_rmaker_common_events.h>
+#include <esp_rmaker_utils.h>
+
 
 #include <app_network.h>
 #include <app_insights.h>
