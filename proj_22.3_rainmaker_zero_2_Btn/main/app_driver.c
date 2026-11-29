@@ -37,7 +37,7 @@
 #define FACTORY_RESET_BUTTON_TIMEOUT    10
 
 
-
+//Inicializar o hardware do ESP32S3: 3 GPIOs
 void app_driver_init()
 {
     button_config_t btn_cfg = {0};
@@ -60,6 +60,8 @@ void app_driver_init()
         .mode = GPIO_MODE_OUTPUT,
         .pull_up_en = 1,
     };
+
+    //Define quais os pinos serão configurados
     io_conf.pin_bit_mask = ((uint64_t)1 << OUTPUT_GPIO_RELAY1) | ((uint64_t)1 << OUTPUT_GPIO_RELAY2);
     gpio_config(&io_conf);
     gpio_set_level(OUTPUT_GPIO_RELAY1,true); //Logica invertida:desligar 1
@@ -68,16 +70,16 @@ void app_driver_init()
 
 }
 
-esp_err_t app_driver_set_gpio(const char* name,bool state){
- 
- if(strcmp(name,"Relay1")==0){
-   gpio_set_level(OUTPUT_GPIO_RELAY1,state);
- }
- else if(strcmp(name,"Relay2")==0){
-   gpio_set_level(OUTPUT_GPIO_RELAY2,state);
- }
- else{
-  return ESP_FAIL;
- }
-  return ESP_OK;
+esp_err_t app_driver_set_gpio(const char* name, bool state) {
+    if (strcmp(name,"L-Quarto1:Arandela") == 0) {
+        gpio_set_level(OUTPUT_GPIO_RELAY1, !state);
+    }
+    else if (strcmp(name,"L-Quarto1:Teto") == 0) { // Atenção ao espaço no final!
+        gpio_set_level(OUTPUT_GPIO_RELAY2, !state);
+    }
+    else {
+        return ESP_FAIL;
+    }
+    return ESP_OK;
 }
+
