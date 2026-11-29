@@ -31,7 +31,7 @@
 
 // Define the GPIO pin for the button and LED
 #define GPIO_BUTTON_PIN 0  // Button pin, GPIO0
-#define GPIO_LED_PIN 21     // LED pin, GPIO33
+#define GPIO_LED_PIN 20     // LED pin, GPIO OU 21 otr-simple.bin pino 21
 
 static const char *TAG = "simple_ota_example";
 extern const uint8_t server_cert_pem_start[] asm("_binary_ca_cert_pem_start");
@@ -143,7 +143,7 @@ void app_main(void)
     ESP_ERROR_CHECK(example_connect());  // Establish network connection
 
 #if CONFIG_EXAMPLE_CONNECT_WIFI
-    esp_wifi_set_ps(WIFI_PS_NONE);  // Disable Wi-Fi power save mode for better OTA performance
+    esp_wifi_set_ps(WIFI_PS_NONE);  // Disable Wi-Fi power save(PS) mode for better OTA performance
 #endif
 
     // Create OTA task
