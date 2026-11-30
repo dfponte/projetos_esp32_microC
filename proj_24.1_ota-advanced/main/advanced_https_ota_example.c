@@ -35,7 +35,7 @@
 #endif
 
 // Define the GPIO pin for the button and LED
-#define GPIO_LED_PIN 21     // LED pin, GPIO21-v0.0 
+#define GPIO_LED_PIN 2     // LED pin, GPIO21-v0.0 / GPIO2-v1.0 
 #define GPIO_BUTTON_PIN 0  // Button pin, GPIO0
 #define DEBOUNCE_DELAY_MS 200  // Debounce time to avoid bouncing on the button
 
@@ -287,18 +287,23 @@ void app_main(void)
     ESP_ERROR_CHECK(esp_event_loop_create_default());  // Create the default event loop
     ESP_ERROR_CHECK(esp_event_handler_register(ESP_HTTPS_OTA_EVENT, ESP_EVENT_ANY_ID, &event_handler, NULL));
 
-    // Connect to Wi-Fi or Ethernet (based on configuration)
-    ESP_ERROR_CHECK(example_connect());
     
+    // Connect to Wi-Fi or Ethernet (based on configuration)
+    ESP_LOGI(TAG, ">>> Chamando example_connect() - aguardando Wi-Fi/IP...");
+    ESP_ERROR_CHECK(example_connect());
+    ESP_LOGI(TAG, ">>> example_connect() CONCLUIDO! Iniciando task do LED e loop do botao...");
+    
+   
+
     // Create LED blink task
-    xTaskCreate(&blink_led_task, "blink_led_task", 2048, NULL, 5, NULL);
+    xTaskCreate(&blink_led_task, "blink_led_task", 3072, NULL, 5, NULL);
 
     // Main loop to check button press and start OTA
     while (1) {
         if (is_button_pressed()) {
             ESP_LOGI(TAG, "Button pressed! Starting OTA...");
             // Create OTA task when button is pressed
-            xTaskCreate(&advanced_ota_example_task, "advanced_ota_example_task", 8192, NULL, 5, NULL);
+            xTaskCreate(&advanced_ota_example_task, "advanced_ota_example_task", 10240, NULL, 5, NULL);
         }
         vTaskDelay(100 / portTICK_PERIOD_MS);  // Delay between button checks (100 ms)
     }
